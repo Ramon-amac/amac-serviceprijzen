@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>iPhone Issues</title>
+    </head>
+
+    <body>
+        <!-- Dropdowns -->
+        <select id="iphoneGenerationsDropdown" onchange="onGenerationChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je generatie</option>
+        </select>
+        <select id="iphoneModelsDropdown" onchange="onModelChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je iPhone</option>
+        </select>
+        <select id="iphoneIssuesDropdown" onchange="displayPrice()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je service type</option>
+        </select>
+        <!-- Display price -->
+        <div id="priceDisplay"></div>
+        <a class="pagebuilder-button-primary" href="/winkels">Vind winkels</a>
+        <style>
+            #priceDisplay {
+                font-weight: bold;
+                font-size: 2.2rem;
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+        </style>
+        <script>
+            var iphoneGenerations = [
+                { value: "iphone_se", name: "iPhone SE series" },
+                { value: "iphone_6s", name: "iPhone 6s series" },
+                { value: "iphone_7", name: "iPhone 7 series" },
+                { value: "iphone_8", name: "iPhone 8 series" },
+                { value: "iphone_x", name: "iPhone X series" },
+                { value: "iphone_11", name: "iPhone 11 series" },
+                { value: "iphone_12", name: "iPhone 12 series" },
+                { value: "iphone_13", name: "iPhone 13 series" },
+                { value: "iphone_14", name: "iPhone 14 series" },
+                { value: "iphone_15", name: "iPhone 15 series" },
+                { value: "iphone_16", name: "iPhone 16 series" },
+                { value: "iphone_17", name: "iPhone 17 series" },
+                { value: "iphone_air", name: "iPhone Air series" },
+                // Add more generations as needed for new releases
+            ];
+
+            var iphoneModels = [
+                // iPhone SE series
+                /*{
+                id: 0,
+                name: "iPhone SE (1e gen)",
+                value: "iphone_se_1",
+                fam: "iphone_se",
+                gen: "iphone_6_7",
+                swap: "se1",
+                display: "se1",
+                battery: "se1",
+                rearcamera: "se1",
+                bottomspeakers: false,
+                tapticengine: false,
+            },*/
+
+                // iPhone 6 Series
+                {
+                    id: 1,
+                    name: "iPhone 6s",
+                    value: "iphone_6s",
+                    fam: "iphone_6s",
+                    gen: "iphone_6_7",
+                    swap: "438,62",
+                    display: "206,97",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: false,
+                    tapticengine: false,
+                },
+                {
+                    id: 2,
+                    name: "iPhone 6s Plus",
+                    value: "iphone_6s_plus",
+                    fam: "iphone_6s",
+                    gen: "iphone_6_7",
+                    swap: "479,46",
+                    display: "228,64",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: false,
+                    tapticengine: false,
+                },
+
+                // iPhone 7 series
+                {
+                    id: 3,
+                    name: "iPhone 7",
+                    value: "iphone_7",
+                    fam: "iphone_7",
+                    gen: "iphone_6_7",
+                    swap: "376,48",
+                    display: "206,97",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: "134,47",
+                    tapticengine: "158,11",
+                },
+                {
+                    id: 4,
+                    name: "iPhone 7 Plus",
+                    value: "iphone_7_plus",
+                    fam: "iphone_7",
+                    gen: "iphone_6_7",
+                    swap: "495,35",
+                    display: "228,64",
+                    battery: "84,95",
+                    rearcamera: "141,01",
+                    bottomspeakers: "134,47",
+                    tapticengine: "158,11",
+                },
+
+                // iPhone 8 series
+                {
+                    id: 5,
+                    name: "iPhone 8",
+                    value: "iphone_8",
+                    fam: "iphone_8",
+                    gen: "iphone_8_se",
+                    swap: "484,11",
+                    display: "206,97",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: false,
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 6,
+                    name: "iPhone 8 Plus",
+                    value: "iphone_8_plus",
+                    fam: "iphone_8",
+                    gen: "iphone_8_se",
+                    swap: "495,35",
+                    display: "228,64",
+                    battery: "84,95",
+                    rearcamera: "141,01",
+                    bottomspeakers: false,
+                    tapticengine: "134,47",
+                },
+
+                // iPhone SE Series
+                {
+                    id: 7,
+                    name: "iPhone SE (2e gen)",
+                    value: "iphone_se_2",
+                    fam: "iphone_se",
+                    gen: "iphone_8_se",
+                    swap: "404,57",
+                    display: "206,97",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 8,
+                    name: "iPhone SE (3e gen)",
+                    value: "iphone_se_3",
+                    fam: "iphone_se",
+                    gen: "iphone_8_se",
+                    swap: "472,66",
+                    display: "206,97",
+                    battery: "84,95",
+                    rearcamera: "122,47",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+
+                // iPhone X series
+                {
+                    id: 9,
+                    name: "iPhone X",
+                    value: "iphone_x",
+                    fam: "iphone_x",
+                    gen: "iphone_x_11",
+                    swap: "656,24",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "141,01",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 10,
+                    name: "iPhone XR",
+                    value: "iphone_xr",
+                    fam: "iphone_x",
+                    gen: "iphone_x_11",
+                    swap: "495,35",
+                    display: "255,71",
+                    battery: "102,76",
+                    rearcamera: "141,01",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 11,
+                    name: "iPhone XS",
+                    value: "iphone_xs",
+                    fam: "iphone_x",
+                    gen: "iphone_x_11",
+                    swap: "656,24",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "141,01",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 12,
+                    name: "iPhone XS Max",
+                    value: "iphone_xs_max",
+                    fam: "iphone_x",
+                    gen: "iphone_x_11",
+                    swap: "864,87",
+                    display: "455,00",
+                    battery: "102,76",
+                    rearcamera: "141,01",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                // iPhone 11 series
+                {
+                    id: 13,
+                    name: "iPhone 11",
+                    value: "iphone_11",
+                    fam: "iphone_11",
+                    gen: "iphone_x_11",
+                    swap: "495,35",
+                    display: "255,71",
+                    battery: "102,76",
+                    rearcamera: "141,01",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 14,
+                    name: "iPhone 11 Pro",
+                    value: "iphone_11_pro",
+                    fam: "iphone_11",
+                    gen: "iphone_x_11",
+                    swap: "656,24",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "178,11",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage:
+                        "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 15,
+                    name: "iPhone 11 Pro Max",
+                    value: "iphone_11_pro_max",
+                    fam: "iphone_11",
+                    gen: "iphone_x_11",
+                    swap: "864,87",
+                    display: "455,00",
+                    battery: "102,76",
+                    rearcamera: "178,11",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    tapticengine: "134,47",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage:
+                        "Service is niet meer beschikbaar.",
+                },
+                // iPhone 12 series
+                {
+                    id: 16,
+                    name: "iPhone 12",
+                    value: "iphone_12",
+                    fam: "iphone_12",
+                    gen: "iphone_12",
+                    swap: "598,30",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "224,46",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    rearsystem: "463,44",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 17,
+                    name: "iPhone 12 mini",
+                    value: "iphone_12_mini",
+                    fam: "iphone_12",
+                    gen: "iphone_12",
+                    swap: "495,35",
+                    display: "315,62",
+                    battery: "102,76",
+                    rearcamera: "252,29",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    rearsystem: "410,37",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 18,
+                    name: "iPhone 12 Pro",
+                    value: "iphone_12 Pro",
+                    fam: "iphone_12",
+                    gen: "iphone_12",
+                    swap: "656,24",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "253,29",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    rearsystem: "601,44",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 19,
+                    name: "iPhone 12 Pro Max",
+                    value: "iphone_12_pro_max",
+                    fam: "iphone_12",
+                    gen: "iphone_12",
+                    swap: "864,87",
+                    display: "455,00",
+                    battery: "102,76",
+                    rearcamera: "253,29",
+                    frontcamera: "233,73",
+                    bottomspeakers: "134,47",
+                    rearsystem: "675,72",
+                    tapticengine: "134,47",
+                },
+                // iPhone 13 series
+                {
+                    id: 20,
+                    name: "iPhone 13",
+                    value: "iphone_13",
+                    fam: "iphone_13",
+                    gen: "iphone_13_14pro",
+                    swap: "598,30",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearsystem: "463,44",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 21,
+                    name: "iPhone 13 mini",
+                    value: "iphone_13_mini",
+                    fam: "iphone_13",
+                    gen: "iphone_13_14pro",
+                    swap: "495,35",
+                    display: "315,62",
+                    battery: "102,76",
+                    rearcamera: "224,46",
+                    frontcamera: "253,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearsystem: "410,37",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 22,
+                    name: "iPhone 13 Pro",
+                    value: "iphone_13_pro",
+                    fam: "iphone_13",
+                    gen: "iphone_13_14pro",
+                    swap: "656,24",
+                    display: "387,34",
+                    battery: "102,76",
+                    rearcamera: "252,29",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "144,63",
+                    rearsystem: "601,44",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 23,
+                    name: "iPhone 13 Pro Max",
+                    value: "iphone_13_pro_max",
+                    fam: "iphone_13",
+                    gen: "iphone_13_14pro",
+                    swap: "864,87",
+                    display: "455,00",
+                    battery: "102,76",
+                    rearcamera: "252,29",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "144,63",
+                    rearsystem: "675,72",
+                    tapticengine: "134,47",
+                },
+                // iPhone 14 series
+                {
+                    id: 24,
+                    name: "iPhone 14",
+                    value: "iphone_14",
+                    fam: "iphone_14",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "656,24",
+                    display: "387,34",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    frame: "527,14",
+                    display_rearglass: "476,37",
+                },
+                {
+                    id: 25,
+                    name: "iPhone 14 Plus",
+                    value: "iphone_14_plus",
+                    fam: "iphone_14",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "864,67",
+                    display: "455,00",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    rearsystem: "601,44",
+                    display_rearglass: "542,15",
+                },
+                {
+                    id: 26,
+                    name: "iPhone 14 Pro",
+                    value: "iphone_14 Pro",
+                    fam: "iphone_14",
+                    gen: "iphone_13_14pro",
+                    battery: "109,10",
+                    swap: "945,99",
+                    display: "455,00",
+                    rearcamera: "280,10",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "675,72",
+                    rearsystem: "675,72",
+                    display_rearglass: "876,44",
+                },
+                {
+                    id: 27,
+                    name: "iPhone 14 Pro Max",
+                    value: "iphone_14_pro_max",
+                    fam: "iphone_14",
+                    gen: "iphone_13_14pro",
+                    battery: "109,10",
+                    swap: "1015,53",
+                    display: "541.08",
+                    rearcamera: "280,10",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "750,02",
+                    rearsystem: "750,02",
+                    display_rearglass: "945,99",
+                },
+                // iPhone 15 series
+                {
+                    id: 28,
+                    name: "iPhone 15",
+                    value: "iphone_15",
+                    fam: "iphone_15",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "783,74",
+                    display: "387,34",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    rearsystem: "527,14",
+                    display_rearglass: "476,37",
+                },
+                {
+                    id: 29,
+                    name: "iPhone 15 Plus",
+                    value: "iphone_15_plus",
+                    fam: "iphone_15",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "864,67",
+                    display: "455,00",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    rearsystem: "601,44",
+                    display_rearglass: "542,15",
+                },
+                {
+                    id: 30,
+                    name: "iPhone 15 Pro",
+                    value: "iphone_15_pro",
+                    fam: "iphone_15",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "945,99",
+                    display: "455,00",
+                    rearcamera: "280,10",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    rearsystem: "675,72",
+                    display_rearglass: "542,15",
+                },
+                {
+                    id: 31,
+                    name: "iPhone 15 Pro Max",
+                    value: "iphone_15_pro_max",
+                    fam: "iphone_15",
+                    gen: "iphone_14_15",
+                    battery: "109,10",
+                    swap: "1015,53",
+                    display: "541,08",
+                    rearcamera: "317,18",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    rearglass: "196,65",
+                    rearsystem: "750,02",
+                    display_rearglass: "630.09",
+                },
+                // iPhone 16 series
+                {
+                    id: 32,
+                    name: "iPhone 16",
+                    value: "iphone_16",
+                    fam: "iphone_16",
+                    gen: "iphone_16",
+                    swap: "783,74",
+                    display: "403,89",
+                    battery: "109,10",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "203,56",
+                    rearsystem: "196,65",
+                    housing: "527,14",
+                    display_rearglass: "492,92",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 33,
+                    name: "iPhone 16 Plus",
+                    value: "iphone_16_plus",
+                    fam: "iphone_16",
+                    gen: "iphone_16",
+                    swap: "864,67",
+                    display: "474,75",
+                    battery: "109,10",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "203,56",
+                    rearsystem: "196,65",
+                    housing: "601,44",
+                    display_rearglass: "561,90",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 34,
+                    name: "iPhone 16 Pro",
+                    value: "iphone_16_pro",
+                    fam: "iphone_16",
+                    gen: "iphone_16",
+                    swap: "945,99",
+                    display: "474,75",
+                    battery: "125,60",
+                    rearcamera: "317,18",
+                    frontcamera: "252,26",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "203,56",
+                    rearsystem: "196,65",
+                    housing: "675,72",
+                    display_rearglass: "561,90",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 35,
+                    name: "iPhone 16 Pro Max",
+                    value: "iphone_16_pro_max",
+                    fam: "iphone_16",
+                    gen: "iphone_16",
+                    swap: "1061,90",
+                    display: "564,93",
+                    battery: "125,60",
+                    rearcamera: "317,16",
+                    frontcamera: "252,26",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "203,56",
+                    rearsystem: "196,65",
+                    housing: "750,02",
+                    display_rearglass: "653,95",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 36,
+                    name: "iPhone 16e",
+                    value: "iphone_16e",
+                    fam: "iphone_16",
+                    gen: "iphone_16",
+                    swap: "621,47",
+                    display: "351,71",
+                    battery: "109,10",
+                    rearcamera: "178,11",
+                    frontcamera: "252,26",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    rearsystem: "196,65",
+                    housing: "474,07",
+                    display_rearglass: "440,72",
+                    tapticengine: "134,47",
+                },
+                // iPhone 17 series
+                {
+                    id: 37,
+                    name: "iPhone 17",
+                    value: "iphone_17",
+                    fam: "iphone_17",
+                    gen: "iphone_17",
+                    swap: "864,87",
+                    display: "509,35",
+                    rearsystem: "196,65",
+                    display_rearsystem: "596,49",
+                    housing: "347,41",
+                    battery: "109,10",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    secondary_microphone: "nvt",
+                    logicboard: "424,50",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 38,
+                    name: "iPhone 17 Pro",
+                    value: "iphone_17_pro",
+                    fam: "iphone_17",
+                    gen: "iphone_17",
+                    swap: "1061,90",
+                    display: "509,35",
+                    rearsystem: "196,65",
+                    display_rearsystem: "596,49",
+                    housing: "424,50",
+                    battery: "125,60",
+                    rearcamera: "317,18",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    secondary_microphone: "nvt",
+                    logicboard: "472,70",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 39,
+                    name: "iPhone 17 Pro Max",
+                    value: "iphone_17_pro_max",
+                    fam: "iphone_17",
+                    gen: "iphone_17",
+                    swap: "1126,80",
+                    display: "606,69",
+                    rearsystem: "196,65",
+                    display_rearsystem: "695,71",
+                    housing: "424,50",
+                    battery: "125,60",
+                    rearcamera: "317,18",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    secondary_microphone: "nvt",
+                    logicboard: "472,70",
+                    tapticengine: "134,47",
+                },
+                {
+                    id: 41,
+                    name: "iPhone 17e",
+                    value: "iphone_17e",
+                    fam: "iphone_17",
+                    gen: "iphone_17",
+                    swap: "621,47",
+                    display: "351,71",
+                    rearsystem: "196,65",
+                    display_rearsystem: "440,72",
+                    housing: "474,07",
+                    battery: "109,10",
+                    rearcamera: "178,11",
+                    frontcamera: "252,29",
+                    bottomspeakers: "134,47",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    secondary_microphone: "nvt",
+                    logicboard: "Niet mogelijk",
+                    tapticengine: "134,47",
+                },
+                // iPhone Air series
+                {
+                    id: 40,
+                    name: "iPhone Air",
+                    value: "iphone_air",
+                    fam: "iphone_air",
+                    gen: "iphone_air",
+                    swap: "1015,53",
+                    display: "509,35",
+                    rearsystem: "196,65",
+                    display_rearsystem: "596,49",
+                    housing: "424,50",
+                    battery: "125,60",
+                    rearcamera: "224,46",
+                    frontcamera: "252,29",
+                    bottomspeakers: "nvt",
+                    frontspeaker: "134,47",
+                    bottommicrophone: "134,47",
+                    secondary_microphone: "159,85",
+                    logicboard: "472,70",
+                    tapticengine: "134,47",
+                },
+                // Add more models as needed for other generations
+            ];
+
+            var iphone_6_7_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "display" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Thuisknop", value: "homebutton", fam: "display" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_x_11_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "display" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Achterglas", value: "rearglass", fam: "swap" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_12_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "display" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Achterglas/ frame", value: "rearsystem", fam: "rearsystem" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_13_14pro_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "frontspeaker" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Achterglas/ frame", value: "rearsystem", fam: "rearsystem" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_14_15_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "frontspeaker" },
+                { name: "Achterglas", value: "rearglass", fam: "rearglass" },
+                { name: "Achterglas en scherm", value: "display_rearglass", fam: "display_rearglass" },
+                { name: "Behuizing", value: "rearsystem", fam: "rearsystem" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_8_se_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "display" },
+                { name: "Achterglas", value: "rearglass", fam: "swap" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Thuisknop", value: "homebutton", fam: "display" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_16_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "frontspeaker" },
+                { name: "Microfoon (onder)", value: "bottommicrophone", fam: "bottommicrophone" },
+                { name: "Achterkant", value: "rearsystem", fam: "rearsystem" },
+                { name: "Behuizing", value: "housing", fam: "housing" },
+                { name: "Achterglas en scherm", value: "display_rearglass", fam: "display_rearglass" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+
+            var iphone_17_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Achterkant", value: "rearsystem", fam: "rearsystem" },
+                { name: "Achterkant en scherm", value: "display_rearsystem", fam: "display_rearsystem" },
+                { name: "Behuizing", value: "housing", fam: "housing" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "frontspeaker" },
+                { name: "Microfoon (onder)", value: "bottommicrophone", fam: "bottommicrophone" },
+                { name: "Logic board", value: "logicboard", fam: "logicboard" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+            var iphone_air_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Achterkant", value: "rearsystem", fam: "rearsystem" },
+                { name: "Achterkant en scherm", value: "display_rearsystem", fam: "display_rearsystem" },
+                { name: "Behuizing", value: "housing", fam: "housing" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)/ Face-ID", value: "frontcamera", fam: "display" },
+                { name: "Speakers (onder)", value: "bottomspeakers", fam: "bottomspeakers" },
+                { name: "Speaker (voor)", value: "displayspeaker", fam: "frontspeaker" },
+                { name: "Microfoon (onder)", value: "bottommicrophone", fam: "bottommicrophone" },
+                { name: "Microfoon (secundair)", value: "secondary_microphone", fam: "secondary_microphone" },
+                { name: "Logic board", value: "logicboard", fam: "logicboard" },
+                { name: "Trilmotor", value: "tapticengine", fam: "tapticengine" },
+                { name: "Vochtschade", value: "liquiddamage", fam: "swap" },
+            ];
+            // Add more arrays as needed for other generations
+
+            // Function to populate the iPhone generations dropdown initially
+            function populateGenerationsDropdown() {
+                var generationsDropdown = document.getElementById("iphoneGenerationsDropdown");
+
+                iphoneGenerations.forEach(function (generation) {
+                    var option = document.createElement("option");
+                    option.value = generation.value;
+                    option.text = generation.name;
+                    generationsDropdown.add(option);
+                });
+            }
+
+            // Function to populate the iPhone models dropdown based on the selected generation
+            function populateModelDropdown() {
+                var modelDropdown = document.getElementById("iphoneModelsDropdown");
+
+                // Clear previous options
+                modelDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je iPhone";
+                modelDropdown.add(defaultOption);
+
+                // Populate the iPhone models dropdown based on the selected generation
+                var selectedGeneration = document.getElementById("iphoneGenerationsDropdown").value;
+                var modelsForGeneration = iphoneModels.filter((model) => model.fam === selectedGeneration);
+
+                modelsForGeneration.forEach(function (model) {
+                    var option = document.createElement("option");
+                    option.value = model.value; // Using value as the value
+                    option.text = model.name;
+                    modelDropdown.add(option);
+                });
+            }
+
+            // Choose the appropriate issues array based on the selected model's generation
+            function getSelectedIssuesArray(selectedModel) {
+                if (!selectedModel || !selectedModel.gen) return [];
+                switch (selectedModel.gen) {
+                    case "iphone_6_7":
+                        return iphone_6_7_issues;
+                    case "iphone_x_11":
+                        return iphone_x_11_issues;
+                    case "iphone_12":
+                        return iphone_12_issues;
+                    case "iphone_13_14pro":
+                        return iphone_13_14pro_issues;
+                    case "iphone_14_15":
+                        return iphone_14_15_issues;
+                    case "iphone_8_se":
+                        return iphone_8_se_issues;
+                    case "iphone_16":
+                        return iphone_16_issues;
+                    case "iphone_17":
+                        return iphone_17_issues;
+                    case "iphone_air":
+                        return iphone_air_issues;
+                    // Add more cases as needed for other generations
+                    default:
+                        return [];
+                }
+            }
+
+            // Function to populate the iPhone issues dropdown based on the selected model
+            function populateIssuesDropdown() {
+                var modelDropdown = document.getElementById("iphoneModelsDropdown");
+                var issuesDropdown = document.getElementById("iphoneIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Clear previous options
+                issuesDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je service type";
+                issuesDropdown.add(defaultOption);
+
+                // Get the selected model
+                var selectedModel = iphoneModels.find((model) => model.value === modelDropdown.value);
+                if (selectedModel && selectedModel.serviceUnavailable) {
+                    var unavailableOption = document.createElement("option");
+                    unavailableOption.value = "";
+                    unavailableOption.disabled = true;
+                    unavailableOption.selected = true;
+                    unavailableOption.text = "Service niet beschikbaar";
+                    issuesDropdown.add(unavailableOption);
+                    priceDisplay.textContent =
+                        selectedModel.serviceUnavailableMessage ||
+                        "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Add options to the issues dropdown
+                selectedIssues.forEach(function (issue) {
+                    var option = document.createElement("option");
+                    option.value = issue.value; // Using value as the value
+                    option.text = issue.name;
+                    issuesDropdown.add(option);
+                });
+
+                // Reset price display
+                document.getElementById("priceDisplay").textContent = "";
+            }
+
+            // Function to reset model and issues dropdowns and hide price on generation change
+            function onGenerationChange() {
+                // Hide the price
+                document.getElementById("priceDisplay").textContent = "";
+                populateModelDropdown();
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to reset issues dropdown and hide price on model change
+            function onModelChange() {
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to display the price based on the selected model and issue
+            function displayPrice() {
+                var modelDropdown = document.getElementById("iphoneModelsDropdown");
+                var issuesDropdown = document.getElementById("iphoneIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Get the selected model
+                var selectedModel = iphoneModels.find((model) => model.value === modelDropdown.value);
+                if (selectedModel && selectedModel.serviceUnavailable) {
+                    priceDisplay.textContent =
+                        selectedModel.serviceUnavailableMessage ||
+                        "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Reset price display if model or issues dropdown is not selected
+                if (!selectedModel || !issuesDropdown.value) {
+                    priceDisplay.textContent = "";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Find the selected issue based on value
+                var selectedIssue = selectedIssues.find((issue) => issue.value === issuesDropdown.value);
+
+                // Find the corresponding price in the selected model
+                var modelPrice = selectedModel[selectedIssue.fam];
+
+                // Display the price
+                if (modelPrice === false) {
+                    priceDisplay.textContent = "Deze prijsindicatie is helaas (nog) niet (meer) beschikbaar.";
+                } else {
+                    priceDisplay.textContent = "Prijsindicatie: \u20AC " + modelPrice;
+                }
+            }
+
+            // Populate the iPhone generations dropdown initially
+            populateGenerationsDropdown();
+
+            // Populate the iPhone models dropdown initially
+            populateModelDropdown();
+
+            // Populate the iPhone issues dropdown initially
+            populateIssuesDropdown();
+        </script>
+    </body>
+</html>

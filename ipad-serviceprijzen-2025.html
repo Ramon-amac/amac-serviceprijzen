@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>iPad serviceprijzen</title>
+    </head>
+
+    <body>
+        <!-- Dropdowns -->
+        <select id="ipadTypesDropdown" onchange="onTypeChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je type</option>
+        </select>
+        <select id="ipadModelsDropdown" onchange="onModelChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je uitvoering</option>
+        </select>
+        <select id="ipadIssuesDropdown" onchange="displayPrice()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je service type</option>
+        </select>
+        <!-- Display price -->
+        <div id="priceDisplay"></div>
+        <a class="pagebuilder-button-primary" href="/winkels">Vind winkels</a>
+        <style>
+            #priceDisplay {
+                font-weight: bold;
+                font-size: 2.2rem;
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+        </style>
+        <script>
+            var ipadTypes = [
+                { value: "just_ipad", name: "iPad" },
+                { value: "ipad_air", name: "iPad Air" },
+                { value: "ipad_pro", name: "iPad Pro" },
+                { value: "ipad_mini", name: "iPad mini" },
+                { value: "ipad_accessoires", name: "iPad-accessoires" },
+                // Add more Types as needed for new releases
+            ];
+
+            var ipadModels = [
+                // Just iPad
+                {
+                    id: 0,
+                    name: "iPad 5 (2017)",
+                    value: "ipad_5",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "350,26",
+                    battery: "146,28",
+                    display: "350,26",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 1,
+                    name: "iPad 6 (2018)",
+                    value: "ipad_6",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "350,26",
+                    battery: "146,28",
+                    display: "350,26",
+                },
+                {
+                    id: 2,
+                    name: "iPad 7 (2019)",
+                    value: "ipad_7",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "350,26",
+                    battery: "146,28",
+                    display: "350,26",
+                },
+                {
+                    id: 3,
+                    name: "iPad 8 (2020)",
+                    value: "ipad_8",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "350,26",
+                    battery: "146,28",
+                    display: "350,26",
+                },
+                {
+                    id: 4,
+                    name: "iPad 9 (2021)",
+                    value: "ipad_9",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "408,22",
+                    battery: "146,28",
+                    display: "408,22",
+                },
+                {
+                    id: 5,
+                    name: "iPad 10 WiFi (2022)",
+                    value: "ipad_10",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "470,22",
+                    battery: "176,41",
+                    display: "470,22",
+                },
+                {
+                    id: 6,
+                    name: "iPad 10 WiFi + Cellular (2022)",
+                    value: "ipad_10_cell",
+                    fam: "just_ipad",
+                    type: "ipad",
+                    swap: "551,93",
+                    battery: "176,41",
+                    display: "551,93",
+                },
+                {
+                    id: 7,
+                    name: "iPad A-16 WiFi (2025)",
+                    value: "ipad_a16",
+                    fam: "just_ipad",
+                    type: "ipad_a16",
+                    swap: "517,16",
+                    battery: "165,12",
+                    display: "339,49",
+                    glass: "239,49",
+                    rearcamera: "239,30",
+                    frontcamera: "239,30",
+                    usbport: "176,35",
+                },
+                {
+                    id: 8,
+                    name: "iPad A-16 WiFi + Cellular (2025)",
+                    value: "ipad_a16_cell",
+                    fam: "just_ipad",
+                    type: "ipad_a16",
+                    swap: "586,69",
+                    battery: "165,12",
+                    display: "339,49",
+                    glass: "239,49",
+                    rearcamera: "239,30",
+                    frontcamera: "239,30",
+                    usbport: "176,35",
+                },
+
+                // iPad Air
+                {
+                    id: 9,
+                    name: "iPad Air 2 (2014)",
+                    value: "ipad_air_2",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "412,84",
+                    battery: "176,41",
+                    display: "412,84",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 10,
+                    name: "iPad Air 3 (2019)",
+                    value: "ipad_air_3",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "512,53",
+                    battery: "176,61",
+                    display: "512,53",
+                },
+                {
+                    id: 11,
+                    name: "iPad Air 4 (2020)",
+                    value: "ipad_air_4",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "570,47",
+                    battery: "176,41",
+                    display: "570,47",
+                },
+                {
+                    id: 12,
+                    name: "iPad Air 5 WiFi (2022)",
+                    value: "ipad_air_5",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "663,20",
+                    battery: "176,41",
+                    frontcamera: "335,93",
+                    display: "663,20",
+                },
+                {
+                    id: 13,
+                    name: "iPad Air 5 WiFi + Cellular (2022)",
+                    value: "ipad_air_5_cell",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "725,78",
+                    battery: "176,41",
+                    frontcamera: "335,93",
+                    display: "725,78",
+                },
+                {
+                    id: 14,
+                    name: "iPad Air 11-inch WiFi (M2, 2024)",
+                    value: "ipad_air_11",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "697,97",
+                    battery: "165,12",
+                    display: "457,58",
+                },
+                {
+                    id: 15,
+                    name: "iPad Air 11-inch WiFi + Cellular (M2, 2024)",
+                    value: "ipad_air_11_cell",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "760,54",
+                    battery: "165,12",
+                    display: "457,58",
+                },
+                {
+                    id: 16,
+                    name: "iPad Air 13-inch WiFi (M2, 2024)",
+                    value: "ipad_air_13",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "888,04",
+                    battery: "195,65",
+                    display: "640,08",
+                },
+                {
+                    id: 17,
+                    name: "iPad Air 13-inch WiFi + Cellular (M2, 2024)",
+                    value: "ipad_air_13_cell",
+                    fam: "ipad_air",
+                    type: "ipad",
+                    swap: "957,59",
+                    battery: "195,65",
+                    display: "640,08",
+                },
+                {
+                    id: 18,
+                    name: "iPad Air 11-inch WiFi (M3, 2025)",
+                    value: "ipad_air_11_m3",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "697,97",
+                    battery: "165,12",
+                    display: "457,58",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 19,
+                    name: "iPad Air 11-inch WiFi + Cellular (M3, 2025)",
+                    value: "ipad_air_11_m3_cell",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "760,54",
+                    battery: "165,12",
+                    display: "457,58",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 20,
+                    name: "iPad Air 13-inch WiFi (M3, 2025)",
+                    value: "ipad_air_m3_13",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "888,04",
+                    battery: "195,65",
+                    display: "640,08",
+                    rearhousing: "239,49",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 21,
+                    name: "iPad Air 13-inch WiFi + Cellular (M3, 2025)",
+                    value: "ipad_air_13_m3_cell",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "957,59",
+                    battery: "195,65",
+                    display: "640,08",
+                    rearhousing: "239,49",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 22,
+                    name: "iPad Air 11-inch WiFi (M4, 2026)",
+                    value: "ipad_air_11_m4",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "721,15",
+                    battery: "178,11",
+                    display: "457,58",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 19,
+                    name: "iPad Air 11-inch WiFi + Cellular (M4, 2026)",
+                    value: "ipad_air_11_m4_cell",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "783,74",
+                    battery: "178,11",
+                    display: "457,58",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 20,
+                    name: "iPad Air 13-inch WiFi (M4, 2026)",
+                    value: "ipad_air_m4_13",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "911,22",
+                    battery: "196,65",
+                    display: "640,08",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+                {
+                    id: 21,
+                    name: "iPad Air 13-inch WiFi + Cellular (M4, 2026)",
+                    value: "ipad_air_13_m4_cell",
+                    fam: "ipad_air",
+                    type: "ipad_2025",
+                    swap: "980,75",
+                    battery: "196,65",
+                    display: "640,08",
+                    rearcamera: "298,64",
+                    frontcamera: "298,64",
+                    usbport: "176,35",
+                },
+               
+
+                // iPad Pro
+                {
+                    id: 22,
+                    name: "iPad Pro 12,9-inch (2e gen, 2017)",
+                    value: "ipad_pro_129_2",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "795,32",
+                    battery: "176,41",
+                    display: "795,32",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 23,
+                    name: "iPad Pro 12,9-inch (3e gen, 2018)",
+                    value: "ipad_pro_129_3",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "864,87",
+                    battery: "176,41",
+                    display: "864,87",
+                },
+                {
+                    id: 24,
+                    name: "iPad Pro 12,9-inch (4e gen, 2020)",
+                    value: "ipad_pro_129_4",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "864,87",
+                    battery: "176,41",
+                    display: "864,87",
+                },
+                {
+                    id: 25,
+                    name: "iPad Pro 12,9-inch WiFi (5e gen, M1, 2021)",
+                    value: "ipad_pro_129_5",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "1092,03",
+                    battery: "176,41",
+                    display: "1092,03",
+                },
+                {
+                    id: 26,
+                    name: "iPad Pro 12,9-inch WiFi + Cellular (5e gen, M1, 2021)",
+                    value: "ipad_pro_129_5_cell",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "1154,62",
+                    battery: "176,41",
+                    display: "1154,62",
+                },
+                {
+                    id: 27,
+                    name: "iPad Pro 12,9-inch WiFi (6e gen, M2, 2022)",
+                    value: "ipad_pro_129_6",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "1092,03",
+                    battery: "257,54",
+                    display: "1092,03",
+                },
+                {
+                    id: 28,
+                    name: "iPad Pro 12,9-inch WiFi + Cellular (6e gen, M2, 2022)",
+                    value: "ipad_pro_129_6_cell",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "1154,62",
+                    battery: "257,54",
+                    display: "1154,62",
+                },
+                {
+                    id: 29,
+                    name: "iPad Pro 10,5-inch",
+                    value: "ipad_pro_105",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "605,25",
+                    battery: "176,41",
+                    display: "605,25",
+                },
+                {
+                    id: 30,
+                    name: "iPad Pro 11-inch (1e gen, 2018)",
+                    value: "ipad_pro_11_1",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "667,82",
+                    battery: "176,41",
+                    display: "667,82",
+                },
+                {
+                    id: 31,
+                    name: "iPad Pro 11-inch (2e gen, 2020)",
+                    value: "ipad_pro_11_2",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "667,82",
+                    battery: "176,41",
+                    display: "667,82",
+                },
+                {
+                    id: 32,
+                    name: "iPad Pro 11-inch WiFi (3e gen, M1, 2021)",
+                    value: "ipad_pro_11_3",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "830,10",
+                    battery: "176,41",
+                    display: "830,10",
+                },
+                {
+                    id: 33,
+                    name: "iPad Pro 11-inch WiFi + Cellular (3e gen, M1, 2021)",
+                    value: "ipad_pro_11_3_cell",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "888,04",
+                    battery: "176,41",
+                    display: "888,04",
+                },
+                {
+                    id: 34,
+                    name: "iPad Pro 11-inch WiFi (4e gen, M2, 2022)",
+                    value: "ipad_pro_11_4",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "830,10",
+                    battery: "176,41",
+                    display: "830,10",
+                },
+                {
+                    id: 35,
+                    name: "iPad Pro 11-inch WiFi + Cellular (4e gen, M2, 2022)",
+                    value: "ipad_pro_11_4_cell",
+                    fam: "ipad_pro",
+                    type: "ipad",
+                    swap: "888,04",
+                    battery: "176,41",
+                    display: "888,04",
+                },
+                {
+                    id: 36,
+                    name: "iPad Pro 11-inch WiFi (5e gen, M4, 2024)",
+                    value: "ipad_pro_11_5",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1235,73",
+                    battery: "230,03",
+                    display: "758,18",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 37,
+                    name: "iPad Pro 11-inch WiFi + Cellular (5e gen, M4, 2024)",
+                    value: "ipad_pro_11_5_cell",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1305,28",
+                    battery: "230,03",
+                    display: "758,18",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 38,
+                    name: "iPad Pro 13-inch WiFi (5e gen, M4, 2024)",
+                    value: "ipad_pro_13_5",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1432,78",
+                    battery: "248,57",
+                    display: "929,97",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 39,
+                    name: "iPad Pro 13-inch WiFi + Cellular (5e gen, M4, 2024)",
+                    value: "ipad_pro_13_5_cell",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1502,31",
+                    battery: "248,57",
+                    display: "929,97",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 40,
+                    name: "iPad Pro 11-inch WiFi (6e gen, M5, 2025)",
+                    value: "ipad_pro_11_M5",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1293,69",
+                    battery: "230,03",
+                    display: "758,18",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 41,
+                    name: "iPad Pro 11-inch WiFi + Cellular (6e gen, M5, 2025)",
+                    value: "ipad_pro_11_M5_cell",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1363,23",
+                    battery: "230,03",
+                    display: "758,18",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 42,
+                    name: "iPad Pro 13-inch WiFi (6e gen, M5, 2025)",
+                    value: "ipad_pro_13_M5",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1490,72",
+                    battery: "248,57",
+                    display: "929,97",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+                {
+                    id: 43,
+                    name: "iPad Pro 13-inch WiFi + Cellular (6e gen, M5, 2025)",
+                    value: "ipad_pro_13_M5_cell",
+                    fam: "ipad_pro",
+                    type: "ipad_2025",
+                    swap: "1560,26",
+                    battery: "248,57",
+                    display: "929,97",
+                    rearcamera: "387,65",
+                    frontcamera: "387,65",
+                    usbport: "176,35",
+                },
+
+                // iPad mini
+                {
+                    id: 44,
+                    name: "iPad mini 4 (2015)",
+                    value: "ipad_mini_4",
+                    fam: "ipad_mini",
+                    type: "ipad",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 45,
+                    name: "iPad mini 5 (2019)",
+                    value: "ipad_mini_5",
+                    fam: "ipad_mini",
+                    type: "ipad",
+                    swap: "412,84",
+                    battery: "176,41",
+                    display: "412,84",
+                },
+                {
+                    id: 46,
+                    name: "iPad mini 6 WiFi (2021)",
+                    value: "ipad_mini_6",
+                    fam: "ipad_mini",
+                    type: "ipad",
+                    swap: "551,93",
+                    battery: "176,41",
+                    display: "551,93",
+                },
+                {
+                    id: 47,
+                    name: "iPad mini 6 WiFi + Cellular (2021)",
+                    value: "ipad_mini_6_cell",
+                    fam: "ipad_mini",
+                    type: "ipad_2025",
+                    swap: "605,25",
+                    battery: "176,41",
+                    display: "605,25",
+                },
+                {
+                    id: 48,
+                    name: "iPad mini 7 WiFi (2024)",
+                    value: "ipad_mini_7",
+                    fam: "ipad_mini",
+                    type: "ipad_2025",
+                    swap: "586,69",
+                    battery: "165,12",
+                    display: "360,96",
+                    rearcamera: "239,30",
+                    frontcamera: "239,30",
+                    usbport: "176,35",
+                },
+                {
+                    id: 49,
+                    name: "iPad mini 7 WiFi + Cellular (2024)",
+                    value: "ipad_mini_7_cell",
+                    fam: "ipad_mini",
+                    type: "ipad_2025",
+                    swap: "640,01",
+                    battery: "165,12",
+                    display: "360,96",
+                    rearcamera: "239,30",
+                    frontcamera: "239,30",
+                    usbport: "176,35",
+                },
+
+                // Apple Pencil
+                {
+                    id: 50,
+                    name: "Apple Pencil (1e gen)",
+                    value: "pencil_1",
+                    fam: "ipad_accessoires",
+                    type: "pencil",
+                    swap: "115,49",
+                    battery: "55,33",
+                },
+                {
+                    id: 51,
+                    name: "Apple Pencil (2e gen)",
+                    value: "pencil_2",
+                    fam: "ipad_accessoires",
+                    type: "pencil",
+                    swap: "154,15",
+                    battery: "51,08",
+                },
+                {
+                    id: 52,
+                    name: "Apple Pencil USB-C",
+                    value: "pencil_usb-c",
+                    fam: "ipad_accessoires",
+                    type: "pencil",
+                    swap: "104,77",
+                    battery: "51,08",
+                },
+
+                {
+                    id: 53,
+                    name: "Apple Pencil Pro",
+                    value: "pencil_pro",
+                    fam: "ipad_accessoires",
+                    type: "pencil",
+                    swap: "154,15",
+                    battery: "51,08",
+                },
+
+                // Keyboards
+                {
+                    id: 54,
+                    name: "Smart Keyboard voor iPad Pro 9,7-inch",
+                    value: "smart_keyboard_97",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "192,80",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 55,
+                    name: "Smart Keyboard voor iPad Pro 10,5-inch",
+                    value: "smart_keyboard_105",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "183,14",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 56,
+                    name: "Smart Keyboard voor iPad Pro 12,9-inch",
+                    value: "smart_keyboard_129",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "753,65",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 57,
+                    name: "Smart Keyboard Folio voor iPad Pro 11-inch",
+                    value: "smart_keyboard_folio_11",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "201,39",
+                },
+                {
+                    id: 58,
+                    name: "Smart Keyboard Folio voor iPad Pro 12,9-inch",
+                    value: "smart_keyboard_folio_129",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "229,30",
+                },
+                {
+                    id: 59,
+                    name: "Magic Keyboard voor iPad Pro 11-inch",
+                    value: "magic_keyboard_11",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "338,81",
+                },
+                {
+                    id: 60,
+                    name: "Magic Keyboard voor iPad Pro 11-inch (M4, 2024)",
+                    value: "magic_keyboard_11_2024",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "338,81",
+                },
+                {
+                    id: 61,
+                    name: "Magic Keyboard voor iPad Pro 12,9-inch",
+                    value: "magic_keyboard_129",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "383,91",
+                },
+                {
+                    id: 62,
+                    name: "Magic Keyboard voor iPad Pro 12,9-inch (2021)",
+                    value: "magic_keyboard_129_2021",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "383,91",
+                },
+                {
+                    id: 63,
+                    name: "Magic Keyboard voor iPad Pro 13-inch (M4, 2024)",
+                    value: "magic_keyboard_13_2024",
+                    fam: "ipad_accessoires",
+                    type: "keyboard",
+                    swap: "383,91",
+                },
+
+                // Add more models as needed for other Types
+            ];
+
+            var ipad_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Knoppen", value: "buttons", fam: "swap" },
+                { name: "Oplaadpoort", value: "chargingport", fam: "swap" },
+                { name: "Camera's", value: "cameras", fam: "swap" },
+            ];
+
+            var ipad_a16_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Knoppen", value: "buttons", fam: "swap" },
+                { name: "Glas", value: "glass", fam: "glass" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)", value: "frontcamera", fam: "frontcamera" },
+                { name: "USB-C poort", value: "usbport", fam: "usbport" },
+                { name: "Overige schade", value: "damage", fam: "swap" },
+            ];
+
+            var ipad_2025_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Camera (achter)", value: "rearcamera", fam: "rearcamera" },
+                { name: "Camera (voor)", value: "frontcamera", fam: "frontcamera" },
+                { name: "USB-C poort", value: "usbport", fam: "usbport" },
+                { name: "Overige schade", value: "damage", fam: "swap" },
+            ];
+
+            var pencil_issues = [
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Overige schade", value: "damage", fam: "swap" },
+            ];
+
+            var keyboard_issues = [
+                { name: "Toetsen", value: "keys", fam: "swap" },
+                { name: "Overige schade", value: "damage", fam: "swap" },
+            ];
+            // Add more arrays as needed for other Types
+
+            // Function to populate the iPad Types dropdown initially
+            function populateTypesDropdown() {
+                var TypesDropdown = document.getElementById("ipadTypesDropdown");
+
+                ipadTypes.forEach(function (Type) {
+                    var option = document.createElement("option");
+                    option.value = Type.value;
+                    option.text = Type.name;
+                    TypesDropdown.add(option);
+                });
+            }
+
+            // Function to populate the iPad models dropdown based on the selected Type
+            function populateModelDropdown() {
+                var modelDropdown = document.getElementById("ipadModelsDropdown");
+
+                // Clear previous options
+                modelDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je uitvoering";
+                modelDropdown.add(defaultOption);
+
+                // Populate the iPad models dropdown based on the selected Type
+                var selectedType = document.getElementById("ipadTypesDropdown").value;
+                var modelsForType = ipadModels.filter((model) => model.fam === selectedType);
+
+                modelsForType.forEach(function (model) {
+                    var option = document.createElement("option");
+                    option.value = model.value; // Using value as the value
+                    option.text = model.name;
+                    modelDropdown.add(option);
+                });
+            }
+
+            // Choose the appropriate issues array based on the selected model's Type
+            function getSelectedIssuesArray(selectedModel) {
+                switch (selectedModel.type) {
+                    case "ipad":
+                        return ipad_issues;
+                    case "ipad_a16":
+                        return ipad_a16_issues;
+                    case "ipad_2025":
+                        return ipad_2025_issues;
+                    case "pencil":
+                        return pencil_issues;
+                    case "keyboard":
+                        return keyboard_issues;
+                    // Add more cases as needed for other Types
+                    default:
+                        return [];
+                }
+            }
+
+            // Function to populate the iPad issues dropdown based on the selected model
+            function populateIssuesDropdown() {
+                var modelDropdown = document.getElementById("ipadModelsDropdown");
+                var issuesDropdown = document.getElementById("ipadIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Clear previous options
+                issuesDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je service type";
+                issuesDropdown.add(defaultOption);
+
+                // Get the selected model
+                var selectedModel = ipadModels.find((model) => model.value === modelDropdown.value);
+                if (selectedModel && selectedModel.serviceUnavailable) {
+                    var unavailableOption = document.createElement("option");
+                    unavailableOption.value = "";
+                    unavailableOption.disabled = true;
+                    unavailableOption.selected = true;
+                    unavailableOption.text = "Service niet beschikbaar";
+                    issuesDropdown.add(unavailableOption);
+                    priceDisplay.textContent = selectedModel.serviceUnavailableMessage || "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Add options to the issues dropdown
+                selectedIssues.forEach(function (issue) {
+                    var option = document.createElement("option");
+                    option.value = issue.value; // Using value as the value
+                    option.text = issue.name;
+                    issuesDropdown.add(option);
+                });
+
+                // Reset price display
+                document.getElementById("priceDisplay").textContent = "";
+            }
+
+            // Function to reset model and issues dropdowns and hide price on Type change
+            function onTypeChange() {
+                // Hide the price
+                document.getElementById("priceDisplay").textContent = "";
+                populateModelDropdown();
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to reset issues dropdown and hide price on model change
+            function onModelChange() {
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to display the price based on the selected model and issue
+            function displayPrice() {
+                var modelDropdown = document.getElementById("ipadModelsDropdown");
+                var issuesDropdown = document.getElementById("ipadIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Get the selected model
+                var selectedModel = ipadModels.find((model) => model.value === modelDropdown.value);
+                if (selectedModel && selectedModel.serviceUnavailable) {
+                    priceDisplay.textContent = selectedModel.serviceUnavailableMessage || "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Reset price display if model or issues dropdown is not selected
+                if (!selectedModel || !issuesDropdown.value) {
+                    priceDisplay.textContent = "";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Find the selected issue based on value
+                var selectedIssue = selectedIssues.find((issue) => issue.value === issuesDropdown.value);
+
+                // Find the corresponding price in the selected model
+                var modelPrice = selectedModel[selectedIssue.fam];
+
+                // Display the price
+                if (modelPrice === false) {
+                    priceDisplay.textContent = "Deze prijsindicatie is helaas (nog) niet (meer) beschikbaar.";
+                } else {
+                    priceDisplay.textContent = "Prijsindicatie: \u20AC " + modelPrice;
+                }
+            }
+
+            // Populate the iPad Types dropdown initially
+            populateTypesDropdown();
+
+            // Populate the iPad models dropdown initially
+            populateModelDropdown();
+
+            // Populate the iPad issues dropdown initially
+            populateIssuesDropdown();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- Dropdowns -->
+    <select id="airpodsTypesDropdown" onchange="onTypeChange()">
+      <!-- Options will be added dynamically using JavaScript -->
+      <option value="" disabled selected>Kies je categorie</option>
+    </select>
+
+    <select id="airpodsModelsDropdown" onchange="onModelChange()">
+      <!-- Options will be added dynamically using JavaScript -->
+      <option value="" disabled selected>Kies je model</option>
+    </select>
+
+    <select id="airpodsIssuesDropdown" onchange="displayPrice()">
+      <!-- Options will be added dynamically using JavaScript -->
+      <option value="" disabled selected>Kies je service type</option>
+    </select>
+
+    <!-- Display price -->
+    <div id="priceDisplay"></div>
+    <a class="pagebuilder-button-primary" href="/winkels">Vind winkels</a>
+
+    <style>
+      #priceDisplay {
+        font-weight: bold;
+        font-size: 2.2rem;
+        margin-top: 10px;
+        margin-bottom: 20px;
+      }
+    </style>
+
+    <script>
+      var airpodsTypes = [
+        { value: "earbuds", name: "Oortjes" },
+        { value: "headphones", name: "Koptelefoons" },
+        { value: "chargingcases", name: "Oplaadcases" },
+        // Add more Types as needed for new releases
+      ];
+
+      var airpodsModels = [
+        // airpods earbuds
+
+        {
+          id: 0,
+          name: "AirPods (2e gen)",
+          value: "airpods_2",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "99,77",
+          lost: "99,77",
+          battery: "78,29",
+        },
+        {
+          id: 1,
+          name: "AirPods (3e gen)",
+          value: "airpods_3",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "99,77",
+          lost: "99,77",
+          battery: "78,29",
+        },
+        {
+          id: 2,
+          name: "AirPods (4e gen)",
+          value: "airpods_4",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "99,77",
+          lost: "99,77",
+          battery: false,
+        },
+        {
+          id: 3,
+          name: "AirPods (4e gen ANC)",
+          value: "airpods_4_ANC",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "99,77",
+          lost: "99,77",
+          battery: false,
+        },
+        {
+          id: 4,
+          name: "AirPods Pro (1e gen)",
+          value: "airpods_pro_1",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "121,24",
+          lost: "121,24",
+          battery: "78,29",
+        },
+        {
+          id: 5,
+          name: "AirPods Pro (2e gen)",
+          value: "airpods_pro_2",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "121,24",
+          lost: "121,24",
+          battery: "78,29",
+        },
+        {
+          id: 6,
+          name: "AirPods Pro (2e gen USB-C)",
+          value: "airpods_pro_2_USBC",
+          fam: "earbuds",
+          type: "earbuds",
+          swap: "121,24",
+          lost: "121,24",
+          battery: "78,29",
+        },
+
+        // airpods headphones
+
+        {
+          id: 7,
+          name: "AirPods Max",
+          value: "airpods_max",
+          fam: "headphones",
+          type: "headphone",
+          swap: "353,13",
+          one_side_swap: "256,52",
+          battery: "110,49",
+          headband: "217,90",
+          ear_cushions: "41,87",
+        },
+        {
+          id: 8,
+          name: "AirPods Max USB-C",
+          value: "airpods_max_USBC",
+          fam: "headphones",
+          type: "headphone",
+          swap: "353,13",
+          one_side_swap: "256,52",
+          battery: "110,49",
+          headband: "217,90",
+          ear_cushions: "41,87",
+        },
+
+        // airpods cases
+
+        {
+          id: 9,
+          name: "Case (AirPods Pro 1e gen)",
+          value: "case_airpods_pro_1",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "121,24",
+          lost: "131,97",
+          battery: "78,29",
+        },
+        {
+          id: 10,
+          name: "Case (AirPods Pro 2e gen)",
+          value: "case_airpods_pro_2",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "121,24",
+          lost: "131,97",
+          battery: "78,29",
+        },
+        {
+          id: 11,
+          name: "Case (AirPods Pro 2e gen USB-C)",
+          value: "case_airpods_pro_2_USBC",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "121,24",
+          lost: "131,97",
+          battery: "78,29",
+        },
+        {
+          id: 12,
+          name: "Lightning Oplaad Case (AirPods 2e gen)",
+          value: "wired_case_airpods_2",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "89,03",
+          lost: "89,03",
+          battery: "78,29",
+        },
+        {
+          id: 13,
+          name: "Lightning Oplaad Case (AirPods 3e gen)",
+          value: "wired_case_airpods_3",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "89,03",
+          lost: "99,77",
+          battery: "78,29",
+        },
+        {
+          id: 14,
+          name: "Draadloze Oplaad Case (AirPods 2e gen)",
+          value: "wireless_case_airpods_2",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "99,77",
+          lost: "110,49",
+          battery: "78,29",
+        },
+        {
+          id: 15,
+          name: "Draadloze Oplaad Case (AirPods 3e gen)",
+          value: "wireless_case_airpods_3",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "99,77",
+          lost: "110,49",
+          battery: "78,29",
+        },
+        {
+          id: 16,
+          name: "Draadloze Oplaad Case (AirPods 4e gen)",
+          value: "wireless_case_airpods_4",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "89,03",
+          lost: "99,77",
+          battery: false,
+        },
+        {
+          id: 17,
+          name: "Draadloze Oplaad Case (AirPods 4e gen ANC)",
+          value: "wireless_case_airpods_4",
+          fam: "chargingcases",
+          type: "case_earbuds",
+          swap: "99,77",
+          lost: "110,49",
+          battery: false,
+        },
+        {
+          id: 18,
+          name: "Carrying Case (AirPods Max)",
+          value: "case_airpods_max",
+          fam: "chargingcases",
+          type: "case_headphones",
+          swap: "99,77",
+          lost: "99,77",
+        },
+
+        // Add more models as needed for other Types
+      ];
+
+      var earbuds_issues = [
+        { name: "Geluid", value: "sound", fam: "swap" },
+        { name: "Microfoon", value: "mic", fam: "swap" },
+        { name: "Opladen", value: "charging", fam: "swap" },
+        { name: "Draadloze verbinding", value: "bluetooth", fam: "swap" },
+        { name: "Batterij", value: "battery", fam: "battery" },
+        { name: "Verloren (per stuk)", value: "lost", fam: "lost" },
+        { name: "Andere schade", value: "damage", fam: "swap" },
+      ];
+
+      var headphones_issues = [
+        { name: "Geluid", value: "sound", fam: "swap" },
+        {
+          name: "Links of rechts defect",
+          value: "one_side_swap",
+          fam: "one_side_swap",
+        },
+        { name: "Noise Cancelling", value: "anc", fam: "swap" },
+        { name: "Microfoon", value: "mic", fam: "swap" },
+        { name: "Opladen", value: "charging", fam: "swap" },
+        { name: "Draadloze verbinding", value: "bluetooth", fam: "swap" },
+        { name: "Hoofdband", value: "headband", fam: "headband" },
+        { name: "Oorkussens", value: "ear_cushions", fam: "ear_cushions" },
+        { name: "Batterij", value: "battery", fam: "battery" },
+        { name: "Andere schade", value: "damage", fam: "swap" },
+      ];
+
+      var earbuds_cases_issues = [
+        { name: "Opladen", value: "charging", fam: "swap" },
+        { name: "Klepje", value: "lid", fam: "swap" },
+        { name: "Lampje", value: "led", fam: "swap" },
+        { name: "Oplaadpoort", value: "port", fam: "swap" },
+        { name: "Batterij", value: "battery", fam: "battery" },
+        { name: "Verloren", value: "lost", fam: "lost" },
+      ];
+
+      var headphones_cases_issues = [
+        { name: "Magneet sluiting", value: "magnet", fam: "swap" },
+        { name: "Andere schade", value: "damage", fam: "swap" },
+        { name: "Verloren", value: "lost", fam: "lost" },
+      ];
+
+      // Add more arrays as needed for other Types
+
+      // Function to populate the airpods Types dropdown initially
+      function populateTypesDropdown() {
+        var TypesDropdown = document.getElementById("airpodsTypesDropdown");
+
+        airpodsTypes.forEach(function (Type) {
+          var option = document.createElement("option");
+          option.value = Type.value;
+          option.text = Type.name;
+          TypesDropdown.add(option);
+        });
+      }
+
+      // Function to populate the airpods models dropdown based on the selected Type
+      function populateModelDropdown() {
+        var modelDropdown = document.getElementById("airpodsModelsDropdown");
+
+        // Clear previous options
+        modelDropdown.innerHTML = "";
+
+        // Add a default option
+        var defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        defaultOption.text = "Kies je model";
+        modelDropdown.add(defaultOption);
+
+        // Populate the airpods models dropdown based on the selected Type
+        var selectedType = document.getElementById(
+          "airpodsTypesDropdown"
+        ).value;
+        var modelsForType = airpodsModels.filter(
+          (model) => model.fam === selectedType
+        );
+
+        modelsForType.forEach(function (model) {
+          var option = document.createElement("option");
+          option.value = model.value; // Using value as the value
+          option.text = model.name;
+          modelDropdown.add(option);
+        });
+      }
+
+      // Choose the appropriate issues array based on the selected model's Type
+      function getSelectedIssuesArray(selectedModel) {
+        switch (selectedModel.type) {
+          case "earbuds":
+            return earbuds_issues;
+          case "headphone":
+            return headphones_issues;
+          case "case_earbuds":
+            return earbuds_cases_issues;
+          case "case_headphones":
+            return headphones_cases_issues;
+          // Add more cases as needed for other Types
+          default:
+            return [];
+        }
+      }
+
+      // Function to populate the airpods issues dropdown based on the selected model
+      function populateIssuesDropdown() {
+        var modelDropdown = document.getElementById("airpodsModelsDropdown");
+        var issuesDropdown = document.getElementById("airpodsIssuesDropdown");
+
+        // Clear previous options
+        issuesDropdown.innerHTML = "";
+
+        // Add a default option
+        var defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        defaultOption.text = "Kies je service type";
+        issuesDropdown.add(defaultOption);
+
+        // Get the selected model
+        var selectedModel = airpodsModels.find(
+          (model) => model.value === modelDropdown.value
+        );
+
+        // Get the appropriate issues array
+        var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+        // Add options to the issues dropdown
+        selectedIssues.forEach(function (issue) {
+          var option = document.createElement("option");
+          option.value = issue.value; // Using value as the value
+          option.text = issue.name;
+          issuesDropdown.add(option);
+        });
+
+        // Reset price display
+        document.getElementById("priceDisplay").textContent = "";
+      }
+
+      // Function to reset model and issues dropdowns and hide price on Type change
+      function onTypeChange() {
+        // Hide the price
+        document.getElementById("priceDisplay").textContent = "";
+        populateModelDropdown();
+        populateIssuesDropdown();
+        displayPrice();
+      }
+
+      // Function to reset issues dropdown and hide price on model change
+      function onModelChange() {
+        populateIssuesDropdown();
+        displayPrice();
+      }
+
+      // Function to display the price based on the selected model and issue
+      function displayPrice() {
+        var modelDropdown = document.getElementById("airpodsModelsDropdown");
+        var issuesDropdown = document.getElementById("airpodsIssuesDropdown");
+        var priceDisplay = document.getElementById("priceDisplay");
+
+        // Get the selected model
+        var selectedModel = airpodsModels.find(
+          (model) => model.value === modelDropdown.value
+        );
+
+        // Reset price display if model or issues dropdown is not selected
+        if (!selectedModel || !issuesDropdown.value) {
+          priceDisplay.textContent = "";
+          return;
+        }
+
+        // Get the appropriate issues array
+        var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+        // Find the selected issue based on value
+        var selectedIssue = selectedIssues.find(
+          (issue) => issue.value === issuesDropdown.value
+        );
+
+        // Find the corresponding price in the selected model
+        var modelPrice = selectedModel[selectedIssue.fam];
+
+        // Display the price
+        if (modelPrice === false) {
+          priceDisplay.textContent =
+            "Deze prijsindicatie is helaas nog niet of niet meer beschikbaar.";
+        } else {
+          priceDisplay.textContent = "Prijsindicatie: \u20AC " + modelPrice;
+        }
+      }
+
+      // Populate the airpods Types dropdown initially
+      populateTypesDropdown();
+
+      // Populate the airpods models dropdown initially
+      populateModelDropdown();
+
+      // Populate the airpods issues dropdown initially
+      populateIssuesDropdown();
+    </script>
+  </body>
+</html>

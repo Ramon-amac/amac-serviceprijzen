@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./sp_style.css">
+    <title>Serviceprijzen</title>
+</head>
+
+<body>
+    <!-- HTML -->
+    <link rel="stylesheet" href="styles.css">
+    <div id="explainModal" class="modal">
+        <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Uitleg pop-up</h2>
+            <p id="modalText">Uitleg text</p>
+        </div>
+    </div>
+    <div id="qualityProgramNotification">
+        <h2 id="qualityProgramTitle">Kwaliteitsprogramma</h2>
+        <p id="qualityProgramText"></p>
+    </div>
+    <!-- CHOOSE PRODUCT CATEGORIE -->
+    <div id="chooseProductCategorie">
+        <a onclick="chooseiPhone(); steps();">
+            <div>
+                <!-- <img src="https://amac.nl/media/repair/service_prijzen/iphone-categorie-image.webp"> -->
+                <h3>iPhone</h3>
+            </div>
+        </a>
+        <a onclick="chooseMac(); steps();">
+            <div>
+                <!-- <img src="https://amac.nl/media/repair/service_prijzen/macbook-categorie-icon.webp"> -->
+                <h3>MacBook</h3>
+            </div>
+        </a>
+        <a onclick="chooseiPad(); steps();">
+            <div>
+                <!-- <img src="https://amac.nl/media/repair/service_prijzen/ipad-categorie-icon.webp"> -->
+                <h3>iPad</h3>
+            </div>
+        </a>
+        <a onclick="chooseWatch(); steps();">
+            <div>
+                <!-- <img src="https://amac.nl/media/repair/service_prijzen/watch-categorie-icon.webp"> -->
+                <h3>Apple Watch</h3>
+            </div>
+        </a>
+        <a onclick="chooseAirPods(); steps();">
+            <div>
+                <!-- <img src="https://amac.nl/media/repair/service_prijzen/airpods-categorie-icon.webp"> -->
+                <h3>AirPods</h3>
+            </div>
+        </a>
+    </div>
+    <!-- GET REPAIR PRICES WITH TOOL -->
+    <section id="pricesTool">
+        <!-- IMAGES -->
+        <div id="toolLeft">
+        </div>
+        <!-- DROPDOWNS -->
+        <div id="toolMiddle">
+            <!-- IPHONE TOOL SECTION -->
+            <section id="iphoneRepair">
+                <div>
+                    <!-- SELECT IPHONE MODEL -->
+                    <h3>Welke <span>iPhone</span> heb je?</h3>
+                    <select class="dropdown" id="iphoneSelectFirst" onchange="setDeviceModel(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je iPhone &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="iphoneIssueDiv">
+                    <!-- SELECT ISSUE WITH IPHONE -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select class="dropdown" id="iphoneSelectSecond" onchange="setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+            </section>
+            <!-- MAC TOOL SECTION -->
+            <section id="macRepair">
+                <div>
+                    <!-- SELECT MACBOOK MODEL -->
+                    <h3>Welke <span>MacBook</span> heb je?</h3>
+                    <select id="macSelectFirst" onchange="setDeviceModel(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je MacBook &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="macIssueDiv">
+                    <!-- SELECT ISSUE WITH MACBOOK -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select id="macSelectSecond" onchange="setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+            </section>
+            <!-- IPAD TOOL SECTION -->
+            <section id="ipadRepair">
+                <div>
+                    <!-- SELECT IPAD MODEL -->
+                    <h3>Welke <span>iPad</span> heb je?</h3>
+                    <select id="ipadSelectFirst" onchange="setDeviceModel(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je iPad &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="ipadIssueDiv">
+                    <!-- SELECT ISSUE WITH IPAD -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select id="ipadSelectSecond" onchange="setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+            </section>
+            <!-- APPLE WATCH TOOL SECTION -->
+            <section id="watchRepair">
+                <div>
+                    <!-- SELECT APPLE WATCH SERIES -->
+                    <h3>Welke Apple Watch<br><span>Series</span> heb je?</h3>
+                    <select id="watchSelectFirst" onchange="watchComboCheck(); setDeviceIssue(); setDeviceModel(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je Series &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="watchModelDiv">
+                    <!-- SELECT APPLE WATCH MODEL -->
+                    <h3>Welk <span>model</span> heb je?</h3>
+                    <select id="watchSelectSecond" onchange="watchComboCheck(); setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je model &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="watchIssueDiv">
+                    <!-- SELECT ISSUE WITH APPLE WATCH -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select id="watchSelectThird" onchange="watchComboCheck(); setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+            </section>
+            <!-- AIRPODS TOOL SECTION -->
+            <section id="airpodsRepair">
+                <div>
+                    <!-- SELECT AIRPODS MODEL -->
+                    <h3>Welke <span>AirPods</span> heb je?</h3>
+                    <select id="airpodsSelectFirst" onchange="setDeviceModel(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je AirPods &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="airpodsBudsOrCase">
+                    <label id="earBudsButton">
+                        <input type="radio" name="type" value="earBuds" onclick="chooseEarbuds(); steps();" />AirPods </label>
+                    <label id="chargingCaseButton">
+                        <input type="radio" name="type" value="chargingCase" onclick="chooseChargingCase(); steps();" />Oplaadcase </label>
+                </div>
+                <div id="airpodsBudsIssueDiv">
+                    <!-- SELECT ISSUE WITH AIRPODS -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select id="airpodsBudsSelectSecond" onchange="setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+                <div id="airpodsCaseIssueDiv">
+                    <!-- SELECT ISSUE WITH AIRPODS -->
+                    <h3>En waarover is je <span>klacht</span>?</h3>
+                    <select id="airpodsCaseSelectSecond" onchange="setDeviceIssue(); givePrice(); steps();">
+                        <option value="empty" selected="">Selecteer je klacht &#8675;</option> <!-- AUTOFILLED BY JAVASCRIPT -->
+                    </select>
+                </div>
+            </section>
+        </div>
+        <!-- PRICES -->
+        <div id="toolRight">
+            <h3>Prijsindicatie</h3>
+            <h1 id="headTitle">Maak je keuze</h1>
+            <h4 id="subTitle"></h4>
+            <a id="explainButton" class="link-underlined-blue" onclick="showModal();">Wat houdt dit in?</a>
+            <a id="appointmentButton" class="pagebuilder-button-primary" href="/support">Afspraak maken</a>
+        </div>
+    </section>
+    <div id="resetEdge">
+        <a class="link-underlined-black" onclick="reset();">Begin opnieuw</a>
+    </div>
+    <script src="./sp_script.js"></script>
+</body>
+
+</html>

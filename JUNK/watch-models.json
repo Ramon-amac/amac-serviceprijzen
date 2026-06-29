@@ -1,0 +1,391 @@
+{
+    "models": [
+        {
+            "name": "Apple Watch Series 1 Aluminium",
+            "value": "watch_s1_alu",
+            "fam": "watch_s1",
+            "type": "watch",
+            "swap": "291,11",
+            "battery": "120,92",
+            "serviceUnavailable": true,
+            "serviceUnavailableMessage": "Service is niet meer beschikbaar."
+        },
+        {
+            "name": "Apple Watch Series 2 Aluminium & Nike",
+            "value": "watch_s2_alu",
+            "fam": "watch_s2",
+            "type": "watch",
+            "swap": "336,51",
+            "battery": "120,92",
+            "serviceUnavailable": true,
+            "serviceUnavailableMessage": "Service is niet meer beschikbaar."
+        },
+        {
+            "name": "Apple Watch Series 2 Stainless Steel & Hermes",
+            "value": "watch_s2_steel",
+            "fam": "watch_s2",
+            "type": "watch",
+            "swap": "370,53",
+            "battery": "120,92",
+            "serviceUnavailable": true,
+            "serviceUnavailableMessage": "Service is niet meer beschikbaar."
+        },
+        {
+            "name": "Apple Watch Series 2 Edition",
+            "value": "watch_s2_edi",
+            "fam": "watch_s2",
+            "type": "watch",
+            "swap": "1153,42",
+            "battery": "120,92",
+            "serviceUnavailable": true,
+            "serviceUnavailableMessage": "Service is niet meer beschikbaar."
+        },
+        {
+            "name": "Apple Watch Series 3 Aluminium & Nike (GPS)",
+            "value": "watch_s3_alu_gps",
+            "fam": "watch_s3",
+            "type": "watch",
+            "swap": "241,20",
+            "battery": "120,92"
+        },
+        {
+            "name": "Apple Watch Series 3 Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_s3_alu_cell",
+            "fam": "watch_s3",
+            "type": "watch",
+            "swap": "336,51",
+            "battery": "120,92"
+        },
+        {
+            "name": "Apple Watch Series 3 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s3_steel",
+            "fam": "watch_s3",
+            "type": "watch",
+            "swap": "479,46",
+            "battery": "120,92"
+        },
+        {
+            "name": "Apple Watch Series 3 Edition (GPS + Cellular)",
+            "value": "watch_s3_edi",
+            "fam": "watch_s3",
+            "type": "watch",
+            "swap": "1153,42",
+            "battery": "132,37"
+        },
+        {
+            "name": "Apple Watch Series 4 Aluminium & Nike (GPS)",
+            "value": "watch_s4_alu_gps",
+            "fam": "watch_s4",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 4 Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_s4_alu_cell",
+            "fam": "watch_s4",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 4 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s4_steel",
+            "fam": "watch_s4",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 5 Aluminium & Nike (GPS)",
+            "value": "watch_s5_alu_gps",
+            "fam": "watch_s5",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 5 Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_s5_alu_cell",
+            "fam": "watch_s5",
+            "type": "watch",
+            "swap": "513,35",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 5 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s5_steel",
+            "fam": "watch_s5",
+            "type": "watch",
+            "swap": "570,10",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 5 Edition Titanium (GPS + Cellular)",
+            "value": "watch_s5_editit",
+            "fam": "watch_s5",
+            "type": "watch",
+            "swap": "717,60",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 5 Edition Ceramic (GPS + Cellular)",
+            "value": "watch_s5_edicer",
+            "fam": "watch_s5",
+            "type": "watch",
+            "swap": "1153,42",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 6 Aluminium (GPS)",
+            "value": "watch_s6_alu_gps",
+            "fam": "watch_s6",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 6 Nike (GPS)",
+            "value": "watch_s6_alu_gps",
+            "fam": "watch_s6",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "132,27"
+        },
+        {
+            "name": "Apple Watch Series 6 Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_s6_alu_cell",
+            "fam": "watch_s6",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 6 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s6_steel",
+            "fam": "watch_s6",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 6 Edition (GPS + Cellular)",
+            "value": "watch_s6_edi",
+            "fam": "watch_s6",
+            "type": "watch",
+            "swap": "710,93",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 7 Aluminium & Nike (GPS)",
+            "value": "watch_s7_alu_gps",
+            "fam": "watch_s7",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 7 Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_s7_alu_cell",
+            "fam": "watch_s7",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 7 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s7_steel",
+            "fam": "watch_s7",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 7 Edition (GPS + Cellular)",
+            "value": "watch_s7_edi",
+            "fam": "watch_s7",
+            "type": "watch",
+            "swap": "710,93",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 8 Aluminium (GPS)",
+            "value": "watch_s8_alu_gps",
+            "fam": "watch_s8",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 8 Aluminium (GPS + Cellular)",
+            "value": "watch_s8_alu_cell",
+            "fam": "watch_s8",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 8 Stainless Steel & Hermes (GPS + Cellular)",
+            "value": "watch_s8_steel",
+            "fam": "watch_s8",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 9 Aluminium (GPS)",
+            "value": "watch_s9_alu_gps",
+            "fam": "watch_s9",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 9 Aluminium (GPS + Cellular)",
+            "value": "watch_s9_alu_cell",
+            "fam": "watch_s9",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 9 Stainless Steel (GPS + Cellular)",
+            "value": "watch_s9_steel",
+            "fam": "watch_s9",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 10 Aluminium (GPS)",
+            "value": "watch_s10_alu_gps",
+            "fam": "watch_s10",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 10 Aluminium (GPS + Cellular)",
+            "value": "watch_s10_alu_cell",
+            "fam": "watch_s10",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 10 Titanium (GPS + Cellular)",
+            "value": "watch_s10_ti",
+            "fam": "watch_s10",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Series 11 Aluminium (GPS)",
+            "value": "watch_s11_alu_gps",
+            "fam": "watch_s11",
+            "type": "watch",
+            "swap": "427,26",
+            "battery": "Nog niet mogelijk"
+        },
+        {
+            "name": "Apple Watch Series 11 Aluminium (GPS + Cellular)",
+            "value": "watch_s11_alu_cell",
+            "fam": "watch_s11",
+            "type": "watch",
+            "swap": "506,68",
+            "battery": "Nog niet mogelijk"
+        },
+        {
+            "name": "Apple Watch Series 11 Titanium (GPS + Cellular)",
+            "value": "watch_s11_ti",
+            "fam": "watch_s11",
+            "type": "watch",
+            "swap": "563,43",
+            "battery": "Nog niet mogelijk"
+        },
+
+        {
+            "name": "Apple Watch SE 1e gen Aluminium & Nike (GPS)",
+            "value": "watch_se_1_gps",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "320,62",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch SE 1e gen Aluminium & Nike (GPS + Cellular)",
+            "value": "watch_se_1_cell",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "370,53",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch SE 2e gen Aluminium (GPS)",
+            "value": "watch_se_2_gps",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "291,11",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch SE 2e gen Aluminium (GPS + Cellular)",
+            "value": "watch_se_2_cell",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "347,84",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch SE 3e gen Aluminium (GPS)",
+            "value": "watch_se_3_gps",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "279,78",
+            "battery": "Nog niet mogelijk"
+        },
+        {
+            "name": "Apple Watch SE 3e gen Aluminium (GPS + Cellular)",
+            "value": "watch_se_3_cell",
+            "fam": "watch_se",
+            "type": "watch",
+            "swap": "325,15",
+            "battery": "Nog niet mogelijk"
+        },
+        {
+            "name": "Apple Watch Ultra 1 (GPS + Cellular)",
+            "value": "watch_ultra_1",
+            "fam": "watch_ultra",
+            "type": "watch",
+            "swap": "722,27",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Ultra 2 (GPS + Cellular)",
+            "value": "watch_ultra_2",
+            "fam": "watch_ultra",
+            "type": "watch",
+            "swap": "722,27",
+            "battery": "143,61"
+        },
+        {
+            "name": "Apple Watch Ultra 3 (GPS + Cellular)",
+            "value": "watch_ultra_3",
+            "fam": "watch_ultra",
+            "type": "watch",
+            "swap": "722,27",
+            "battery": "Nog niet mogelijk"
+        },
+        {
+            "name": "Apple Watch Ultra 3 Hermes (GPS + Cellular)",
+            "value": "watch_ultra_4",
+            "fam": "watch_ultra",
+            "type": "watch",
+            "swap": "869,75",
+            "battery": "Nog niet mogelijk"
+        }
+    ],
+    "format": "watch-models",
+    "version": 1
+}

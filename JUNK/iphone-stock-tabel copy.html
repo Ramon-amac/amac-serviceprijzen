@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>iPhone stock tabel</title>
+        <style>
+            .amac-symbol-container {
+                text-align: center;
+                padding: 10px 5px 5px;
+            }
+
+            .model-container {
+                background-color: #f2f2f2;
+                color: #20201f;
+                font-weight: bold;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .amac-symbol-container-header {
+                text-align: center;
+                padding: 5px;
+            }
+
+            .component-header-content {
+                font-weight: bold;
+                color: #20201f;
+                background-color: #efca6c;
+                margin: 20px 10px;
+                padding: 10px;
+                border-radius: 10px;
+                max-width: 160px;
+            }
+
+            .mac-repair-checkmark,
+            .amac-repair-crossmark {
+                text-align: center;
+                width: 20px;
+                height: 20px;
+            }
+
+            table {
+                border-collapse: separate;
+                border-spacing: 0 10px;
+            }
+            tr > td:first-child,
+            tr > th:first-child {
+                border-top-left-radius: 10px;
+                border-bottom-left-radius: 10px;
+                background-clip: padding-box;
+            }
+            tr > td:last-child,
+            tr > th:last-child {
+                border-top-right-radius: 10px;
+                border-bottom-right-radius: 10px;
+                background-clip: padding-box;
+            }
+            .stock-table {
+                width: 800px;
+                max-width: 600px;
+                text-align: left;
+                margin: 0 auto;
+            }
+            .stock-table tr {
+                background-color: #f2f2f2;
+                color: #20201f;
+            }
+
+            /* MOBILE STYLING */
+            @media screen and (max-width: 600px) {
+                body {
+                    margin: 0;
+                    padding: 0;
+                }
+
+                tr > td:first-child,
+                tr > th:first-child {
+                    border-top-left-radius: 0;
+                    border-bottom-left-radius: 0;
+                }
+                tr > td:last-child,
+                tr > th:last-child {
+                    border-top-right-radius: 0;
+                    border-bottom-right-radius: 0;
+                }
+
+                .stock-table,
+                th,
+                td {
+                    width: 100%;
+                    font-size: 1rem;
+                    padding: 0;
+                    margin: 0;
+                    border-radius: 0;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- TABLE DESKTOP -->
+        <table class="stock-table">
+            <tr>
+                <th class="model-container">Model</th>
+                <th class="amac-symbol-container-header"><div class="component-header-content">Display</div></th>
+                <th class="amac-symbol-container-header"><div class="component-header-content">Batterij</div></th>
+                <th class="amac-symbol-container-header"><div class="component-header-content">Achterglas</div></th>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 16</td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 15</td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 14</td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 13</td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 12</td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-checkmark" src="/media/repair/checkmark.png" alt="checkmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+            </tr>
+            <tr>
+                <td class="model-container">iPhone 11</td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+                <td class="amac-symbol-container"><img class="amac-repair-crossmark" src="/media/repair/na-mark.png" alt="crossmark" width="25" height="25" /></td>
+            </tr>
+        </table>
+    </body>
+</html>

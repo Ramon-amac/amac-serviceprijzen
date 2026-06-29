@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+
+    <body>
+        <!-- Dropdowns -->
+        <select id="macTypesDropdown" onchange="onTypeChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je Mac</option>
+        </select>
+        <select id="macModelsDropdown" onchange="onModelChange()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je model</option>
+        </select>
+        <select id="macIssuesDropdown" onchange="displayPrice()">
+            <!-- Options will be added dynamically using JavaScript -->
+            <option value="" disabled selected>Kies je service type</option>
+        </select>
+        <!-- Display price -->
+        <div id="priceDisplay"></div>
+        <a class="pagebuilder-button-primary" href="/winkels">Vind winkels</a>
+        <style>
+            #priceDisplay {
+                font-weight: bold;
+                font-size: 2.2rem;
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+        </style>
+        <script>
+            var macTypes = [
+                { value: "macbook_air", name: "MacBook Air" },
+                { value: "macbook_pro_intel", name: "MacBook Pro (Intel)" },
+                { value: "macbook_pro_silicon", name: "MacBook Pro (Apple Silicon)" },
+                { value: "macbook_neo", name: "MacBook Neo" },
+                { value: "imac", name: "iMac (Apple Silicon)" },
+                // Add more types as needed for new releases
+            ];
+
+            var macModels = [
+                // MacBook Air models
+                {
+                    id: 1,
+                    name: "MacBook Air (13-inch, 2017)",
+                    value: "macbook_air_13_2017",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "300,33",
+                    topcase: "383,29",
+                    display: "581,78",
+                    logicboard: "581,78",
+                },
+
+                {
+                    id: 2,
+                    name: "MacBook Air (Retina, 13-inch, 2019)",
+                    value: "macbook_air_13_2019",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "368,08",
+                    topcase: "540,16",
+                    display: "692,83",
+                    logicboard: "798,23",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 3,
+                    name: "MacBook Air (Retina, 13-inch, 2020)",
+                    value: "macbook_air_13_2020",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "300,33",
+                    topcase: "540,16",
+                    display: "692,83",
+                    logicboard: "673,13",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+                {
+                    id: 4,
+                    name: "MacBook Air (13-inch, M1, 2020)",
+                    value: "macbook_air_13_m1_2020",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "300,33",
+                    topcase: "540,16",
+                    display: "581,78",
+                    logicboard: "633,13",
+                },
+                {
+                    id: 5,
+                    name: "MacBook Air (13-inch, M2, 2022)",
+                    value: "macbook_air_13_m2_2022",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "368,08",
+                    topcase: "723,38",
+                    display: "857,45",
+                    logicboard: "779,81",
+                },
+                {
+                    id: 6,
+                    name: "MacBook Air (15-inch, M2, 2023)",
+                    value: "macbook_air_15_m2_2022",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "413,07",
+                    topcase: "815,00",
+                    display: "792,22",
+                    logicboard: "950,93",
+                },
+
+                {
+                    id: 7,
+                    name: "MacBook Air (13-inch, M3, 2024)",
+                    value: "macbook_air_13_m3_2024",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "300,33",
+                    topcase: "723,38",
+                    display: "726,04",
+                    logicboard: "905,12",
+                },
+
+                {
+                    id: 8,
+                    name: "MacBook Air (15-inch, M3, 2024)",
+                    value: "macbook_air_15_m3_2024",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "413.07",
+                    topcase: "723,38",
+                    display: "792,22",
+                    logicboard: "950,93",
+                },
+                {
+                    id: 9,
+                    name: "MacBook Air (13-inch, M4, 2025)",
+                    value: "macbook_air_13_m4_2024",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "300,33",
+                    topcase: "723,38",
+                    display: "726,04",
+                    logicboard: "905,12",
+                },
+
+                {
+                    id: 10,
+                    name: "MacBook Air (15-inch, M4, 2025)",
+                    value: "macbook_air_15_m4_2024",
+                    fam: "macbook_air",
+                    type: "macbook",
+                    battery: "413.07",
+                    topcase: "769,19",
+                    display: "845,53",
+                    logicboard: "950,93",
+                },
+
+                // MacBook Pro Intel models
+
+                {
+                    id: 11,
+                    name: "MacBook Pro (13-inch, 2019, 2TB3)",
+                    value: "macbook_pro_13_2019_2tb3",
+                    fam: "macbook_pro_intel",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "921,89",
+                    logicboard: "1027,28",
+                    serviceUnavailable: true,
+                    serviceUnavailableMessage: "Service is niet meer beschikbaar.",
+                },
+
+                {
+                    id: 12,
+                    name: "MacBook Pro (13-inch, 2020, 2TB3)",
+                    value: "macbook_pro_13_2020_2tb3",
+                    fam: "macbook_pro_intel",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "921,89",
+                    logicboard: "885,69",
+                },
+                {
+                    id: 13,
+                    name: "MacBook Pro (13-inch, 2020, 4TB3)",
+                    value: "macbook_pro_13_2020_4tb3",
+                    fam: "macbook_pro_intel",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "921,89",
+                    logicboard: "885,69",
+                },
+                {
+                    id: 14,
+                    name: "MacBook Pro (16-inch, 2019)",
+                    value: "macbook_pro_16_2019",
+                    fam: "macbook_pro_intel",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "1074,56",
+                    display: "1086,49",
+                    logicboard: "1179,96",
+                },
+
+                // MacBook Pro Apple Silicon models
+                {
+                    id: 15,
+                    name: "MacBook Pro (13-inch, 2020, M1)",
+                    value: "macbook_pro_13_2020_m1",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "780,30",
+                    logicboard: "871,64",
+                },
+                {
+                    id: 16,
+                    name: "MacBook Pro (13-inch, 2022, M2)",
+                    value: "macbook_pro_13_2020_m2",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "780,30",
+                    logicboard: "871,64",
+                },
+                {
+                    id: 17,
+                    name: "MacBook Pro (14-inch, 2021, M1)",
+                    value: "macbook_pro_14_2021_m1",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "1162,85",
+                    logicboard: "1027,28",
+                },
+                {
+                    id: 18,
+                    name: "MacBook Pro (16-inch, 2021, M1)",
+                    value: "macbook_pro_16_2021_m1",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "1074,56",
+                    display: "1315,54",
+                    logicboard: "1179,96",
+                },
+                {
+                    id: 19,
+                    name: "MacBook Pro (14-inch, 2023, M2)",
+                    value: "macbook_pro_14_2023_m2",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "990,72",
+                    logicboard: "1027,28",
+                },
+                {
+                    id: 20,
+                    name: "MacBook Pro (16-inch, 2023, M2)",
+                    value: "macbook_pro_16_2023_m2",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "1074,56",
+                    display: "1315,54",
+                    logicboard: "1179,96",
+                },
+                {
+                    id: 21,
+                    name: "MacBook Pro (14-inch, 2023, M3)",
+                    value: "macbook_pro_14_2023_m3",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "990,72",
+                    logicboard: "1027,28",
+                },
+                {
+                    id: 22,
+                    name: "MacBook Pro (16-inch, 2023, M3)",
+                    value: "macbook_pro_16_2023_m3",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "1074,56",
+                    display: "1315,54",
+                    logicboard: "1179,96",
+                },
+                {
+                    id: 23,
+                    name: "MacBook Pro (14-inch, 2024, M4)",
+                    value: "macbook_pro_14_2024_m4",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "990,72",
+                    logicboard: "1027,28",
+                },
+                {
+                    id: 24,
+                    name: "MacBook Pro (14-inch, 2024, M4 Pro/Max)",
+                    value: "macbook_pro_14_2024_m4_promax",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "921,89",
+                    display: "990,72",
+                    logicboard: "1179,96",
+                },
+                {
+                    id: 25,
+                    name: "MacBook Pro (16-inch, 2024, M4)",
+                    value: "macbook_pro_16_2024_m4",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "339,95",
+                    topcase: "1074,56",
+                    display: "1315,54",
+                    logicboard: "1332,66",
+                },
+                {
+                    id: 26,
+                    name: "MacBook Pro (14-inch, 2025, M5)",
+                    value: "macbook_pro_14_2025_m5",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "462,56",
+                    topcase: "921,89",
+                    display: "978,79",
+                    logicboard: "921,89",
+                },
+                {
+                    id: 27,
+                    name: "MacBook Pro (14-inch, 2026, M5 Pro/Max)",
+                    value: "macbook_pro_14_2026_m5_promax",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "462,56",
+                    topcase: "921,89",
+                    display: "978,79",
+                    logicboard: "1150,92",
+                },
+                {
+                    id: 28,
+                    name: "MacBook Pro (16-inch, 2026, M5)",
+                    value: "macbook_pro_16_2026_m5",
+                    fam: "macbook_pro_silicon",
+                    type: "macbook",
+                    battery: "485,07",
+                    topcase: "1074,56",
+                    display: "1303,62",
+                    logicboard: "1303,62",
+                },
+                {
+                    id: 29,
+                    name: "MacBook Neo (2026)",
+                    value: "macbook_neo_2026",
+                    fam: "macbook_neo",
+                    type: "macbook",
+                    battery: "284,72",
+                    topcase: "463,80",
+                    keyboard: "357,00",
+                    trackpad: "197,78",
+                    display: "449,46",
+                    logicboard: "409,46",
+                },
+
+                // iMac models
+                {
+                    id: 30,
+                    name: "iMac (24-inch, 2021, M1)",
+                    value: "imac_24_2021_m1",
+                    fam: "imac",
+                    type: "imac",
+                    display: "846,46",
+                    logicboard: "769,19",
+                    frame: "738,88",
+                    stand: "184,52",
+                },
+                {
+                    id: 31,
+                    name: "iMac (24-inch, 2023, M3)",
+                    value: "imac_24_2023_m3",
+                    fam: "imac",
+                    type: "imac",
+                    display: "998,23",
+                    logicboard: "769,19",
+                    frame: "738,88",
+                    stand: "184,52",
+                },
+                {
+                    id: 32,
+                    name: "iMac (24-inch, 2024, M4)",
+                    value: "imac_24_2023_m3",
+                    fam: "imac",
+                    type: "imac",
+                    display: "998,23",
+                    logicboard: "921,89",
+                    frame: "738,88",
+                    stand: "224,52",
+                },
+                // Add more models as needed for other types
+            ];
+
+            var macbook_issues = [
+                { name: "Batterij", value: "battery", fam: "battery" },
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Webcam", value: "webcam", fam: "display" },
+                { name: "Toetsenbord", value: "keyboard", fam: "keyboard" },
+                { name: "Trackpad", value: "trackpad", fam: "trackpad" },
+                { name: "Behuizing", value: "frame", fam: "topcase" },
+                { name: "Moederbord", value: "logicboard", fam: "logicboard" },
+            ];
+
+            var imac_issues = [
+                { name: "Scherm", value: "display", fam: "display" },
+                { name: "Moederbord", value: "logicboard", fam: "logicboard" },
+                { name: "Behuizing", value: "frame", fam: "frame" },
+                { name: "Standaard/ VESA-mount", value: "stand", fam: "stand" },
+            ];
+            // Add more arrays as needed for other types
+
+            // Function to populate the Mac types dropdown initially
+            function populateTypesDropdown() {
+                var typesDropdown = document.getElementById("macTypesDropdown");
+
+                macTypes.forEach(function (type) {
+                    var option = document.createElement("option");
+                    option.value = type.value;
+                    option.text = type.name;
+                    typesDropdown.add(option);
+                });
+            }
+
+            // Function to populate the Mac models dropdown based on the selected type
+            function populateModelDropdown() {
+                var modelDropdown = document.getElementById("macModelsDropdown");
+
+                // Clear previous options
+                modelDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je model";
+                modelDropdown.add(defaultOption);
+
+                // Populate the Mac models dropdown based on the selected type
+                var selectedType = document.getElementById("macTypesDropdown").value;
+                var modelsForTypes = macModels.filter((model) => model.fam === selectedType);
+
+                modelsForTypes.forEach(function (model) {
+                    var option = document.createElement("option");
+                    option.value = model.value; // Using value as the value
+                    option.text = model.name;
+                    modelDropdown.add(option);
+                });
+            }
+
+            // Choose the appropriate issues array based on the selected model's type
+            function getSelectedIssuesArray(selectedModel) {
+                switch (selectedModel.type) {
+                    case "macbook":
+                        return macbook_issues;
+                    case "imac":
+                        return imac_issues;
+                    // Add more cases as needed for other types
+                    default:
+                        return [];
+                }
+            }
+
+            // Function to populate the iPhone issues dropdown based on the selected model
+            function populateIssuesDropdown() {
+                var modelDropdown = document.getElementById("macModelsDropdown");
+                var issuesDropdown = document.getElementById("macIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Clear previous options
+                issuesDropdown.innerHTML = "";
+
+                // Add a default option
+                var defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                defaultOption.text = "Kies je service type";
+                issuesDropdown.add(defaultOption);
+
+                // Get the selected model
+                var selectedModel = macModels.find((model) => model.value === modelDropdown.value);
+                  if (selectedModel && selectedModel.serviceUnavailable) {
+                    var unavailableOption = document.createElement("option");
+                    unavailableOption.value = "";
+                    unavailableOption.disabled = true;
+                    unavailableOption.selected = true;
+                    unavailableOption.text = "Service niet beschikbaar";
+                    issuesDropdown.add(unavailableOption);
+                    priceDisplay.textContent =
+                        selectedModel.serviceUnavailableMessage ||
+                        "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Add options to the issues dropdown
+                selectedIssues.forEach(function (issue) {
+                    var option = document.createElement("option");
+                    option.value = issue.value; // Using value as the value
+                    option.text = issue.name;
+                    issuesDropdown.add(option);
+                });
+
+                // Reset price display
+                document.getElementById("priceDisplay").textContent = "";
+            }
+
+            // Function to reset model and issues dropdowns and hide price on type change
+            function onTypeChange() {
+                // Hide the price
+                document.getElementById("priceDisplay").textContent = "";
+                populateModelDropdown();
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to reset issues dropdown and hide price on model change
+            function onModelChange() {
+                populateIssuesDropdown();
+                displayPrice();
+            }
+
+            // Function to display the price based on the selected model and issue
+            function displayPrice() {
+                var modelDropdown = document.getElementById("macModelsDropdown");
+                var issuesDropdown = document.getElementById("macIssuesDropdown");
+                var priceDisplay = document.getElementById("priceDisplay");
+
+                // Get the selected model
+                var selectedModel = macModels.find((model) => model.value === modelDropdown.value);
+                if (selectedModel && selectedModel.serviceUnavailable) {
+                    priceDisplay.textContent =
+                        selectedModel.serviceUnavailableMessage ||
+                        "Service voor dit model is niet meer beschikbaar.";
+                    return;
+                }
+
+                // Reset price display if model or issues dropdown is not selected
+                if (!selectedModel || !issuesDropdown.value) {
+                    priceDisplay.textContent = "";
+                    return;
+                }
+
+                // Get the appropriate issues array
+                var selectedIssues = getSelectedIssuesArray(selectedModel);
+
+                // Find the selected issue based on value
+                var selectedIssue = selectedIssues.find((issue) => issue.value === issuesDropdown.value);
+
+                // Find the corresponding price in the selected model
+                var modelPrice = selectedModel[selectedIssue.fam];
+
+                // Backward compatibility: older modellen hebben vaak alleen topcase-prijzen.
+                if ((modelPrice === undefined || modelPrice === null || modelPrice === "") && selectedIssue.fam === "keyboard") {
+                    modelPrice = selectedModel.topcase;
+                }
+                if ((modelPrice === undefined || modelPrice === null || modelPrice === "") && selectedIssue.fam === "trackpad") {
+                    modelPrice = selectedModel.topcase;
+                }
+
+                // Display the price
+                if (modelPrice === false || modelPrice === undefined || modelPrice === null || modelPrice === "") {
+                    priceDisplay.textContent = "Deze prijsindicatie is helaas (nog) niet (meer) beschikbaar.";
+                } else {
+                    priceDisplay.textContent = "Prijsindicatie: \u20AC " + modelPrice;
+                }
+            }
+
+            // Populate the Mac types dropdown initially
+            populateTypesDropdown();
+
+            // Populate the Mac models dropdown initially
+            populateModelDropdown();
+
+            // Populate the Mac issues dropdown initially
+            populateIssuesDropdown();
+        </script>
+    </body>
+</html>

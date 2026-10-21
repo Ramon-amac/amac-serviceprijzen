@@ -1,0 +1,14 @@
+{
+    "name": "amac-cms-serviceprijzen",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/build-cms.mjs",
+        "validate": "node scripts/validate-cms.mjs",
+        "test:browser": "node scripts/test-browser.mjs",
+        "test": "npm run build && npm run validate && npm run test:browser"
+    },
+    "devDependencies": {
+        "playwright": "^1.55.0"
+    }
+}

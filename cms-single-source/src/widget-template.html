@@ -1,0 +1,33 @@
+<div
+    class="service-prices service-prices--loading"
+    data-service-prices
+    data-category="{{CATEGORY}}"
+    data-source-url="/service-data"
+>
+    <div class="service-prices__fields">
+        <div class="service-prices__field">
+            <label for="{{CATEGORY}}-service-family">Categorie</label>
+            <select id="{{CATEGORY}}-service-family" data-role="family" disabled>
+                <option>Kies je categorie</option>
+            </select>
+        </div>
+        <div class="service-prices__field">
+            <label for="{{CATEGORY}}-service-model">Model</label>
+            <select id="{{CATEGORY}}-service-model" data-role="model" disabled>
+                <option>Kies je model</option>
+            </select>
+        </div>
+        <div class="service-prices__field">
+            <label for="{{CATEGORY}}-service-repair">Servicetype</label>
+            <select id="{{CATEGORY}}-service-repair" data-role="repair" disabled>
+                <option>Kies je service type</option>
+            </select>
+        </div>
+    </div>
+
+    <p class="service-prices__status" data-role="status" role="status" aria-live="polite">
+        Serviceprijzen laden…
+    </p>
+    <div class="service-prices__result" data-role="result" aria-live="polite"></div>
+    <a class="pagebuilder-button-primary" href="/winkels">Vind winkels</a>
+</div>
